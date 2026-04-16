@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Segmentation and Profitability Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">CS</div>
+        <div>
+          <h1>Customer Analytics</h1>
+          <p>Segmentation and profitability dashboard</p>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Project Focus</h3>
+        <p>
+          This dashboard highlights customer value, profitability, branch level outcomes,
+          and at risk customer signals using the outputs created by the Python pipeline.
+        </p>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Data Quality</h3>
+        <div id="qualitySummary"></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <div>
+          <h2>Customer Segmentation and Profitability Analytics Dashboard</h2>
+          <p>
+            Business dashboard for understanding customer mix, profit contribution,
+            branch performance, and customers that need closer review.
+          </p>
+        </div>
+        <div class="hero-pill">Banking Analytics View</div>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card"><span>Total Customers</span><strong id="customerCount">0</strong></div>
+        <div class="kpi-card"><span>Total Revenue</span><strong id="totalRevenue">$0</strong></div>
+        <div class="kpi-card"><span>Total Profit</span><strong id="totalProfit">$0</strong></div>
+        <div class="kpi-card"><span>At Risk Customers</span><strong id="atRiskCount">0</strong></div>
+        <div class="kpi-card"><span>High Value Customers</span><strong id="highValueCount">0</strong></div>
+      </section>
+
+      <section class="grid-top">
+        <div class="card">
+          <div class="card-header">
+            <h3>Monthly Profit Trend</h3>
+            <span>Line view</span>
+          </div>
+          <div class="chart-box chart-large"><canvas id="monthlyProfitChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Customer Segment Mix</h3>
+            <span>Doughnut view</span>
+          </div>
+          <div class="chart-box chart-medium"><canvas id="segmentMixChart"></canvas></div>
+        </div>
+      </section>
+
+      <section class="grid-middle">
+        <div class="card">
+          <div class="card-header">
+            <h3>Profit by Segment</h3>
+            <span>Bar chart</span>
+          </div>
+          <div class="chart-box chart-medium"><canvas id="segmentProfitChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Branch Profitability</h3>
+            <span>Horizontal bar chart</span>
+          </div>
+          <div class="chart-box chart-medium"><canvas id="branchProfitChart"></canvas></div>
+        </div>
+      </section>
+
+      <section class="table-card">
+        <div class="card-header">
+          <h3>Top Customers by Profit</h3>
+          <span>Highest contribution list</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Branch</th>
+                <th>Segment</th>
+                <th>Revenue</th>
+                <th>Profit</th>
+                <th>Margin</th>
+              </tr>
+            </thead>
+            <tbody id="topCustomerBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="table-card">
+        <div class="card-header">
+          <h3>At Risk Customer Review</h3>
+          <span>Priority follow up list</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Branch</th>
+                <th>Segment</th>
+                <th>Credit Score</th>
+                <th>Utilization</th>
+                <th>Delinquency</th>
+                <th>Profit</th>
+              </tr>
+            </thead>
+            <tbody id="riskCustomerBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
